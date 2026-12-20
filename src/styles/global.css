@@ -435,6 +435,10 @@ details.faq p {
 .hours td:last-child {
   text-align: right;
 }
+.hours td.time {
+  white-space: nowrap;
+  padding-left: 1rem;
+}
 .hours tr.today td {
   font-weight: 700;
   color: #bfeef7;

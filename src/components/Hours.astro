@@ -1,16 +1,29 @@
 ---
 import settings from '../data/settings.json';
 import { fmtTime } from '../lib/schema';
+
+// Short time: "9 AM" instead of "9:00 AM".
+const t = (x: string) => fmtTime(x).replace(':00', '');
+
+// Group days in a row that share the same hours, e.g. "Monday to Saturday".
+type Row = { days: string[]; open: string; close: string };
+const rows: Row[] = [];
+for (const h of settings.hours) {
+  const last = rows.at(-1);
+  if (last && last.open === h.open && last.close === h.close) last.days.push(h.day);
+  else rows.push({ days: [h.day], open: h.open, close: h.close });
+}
+const label = (d: string[]) => (d.length === 1 ? d[0] : `${d[0]} to ${d.at(-1)}`);
 ---
 
 <table class="hours" data-hours>
   <tbody>
     {
-      settings.hours.map((h) => (
-        <tr data-day={h.day}>
-          <td>{h.day}</td>
-          <td>
-            {fmtTime(h.open)} to {fmtTime(h.close)}
+      rows.map((r) => (
+        <tr data-days={r.days.join(',')}>
+          <td>{label(r.days)}</td>
+          <td class="time">
+            {t(r.open)} to {t(r.close)}
           </td>
         </tr>
       ))
@@ -19,7 +32,9 @@ import { fmtTime } from '../lib/schema';
 </table>
 
 <script>
-  // Highlight today (UAE time).
+  // Highlight today's row (UAE time).
   const day = new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Dubai' });
-  document.querySelectorAll(`[data-hours] tr[data-day="${day}"]`).forEach((r) => r.classList.add('today'));
+  document.querySelectorAll<HTMLTableRowElement>('[data-hours] tr[data-days]').forEach((r) => {
+    if (r.dataset.days?.split(',').includes(day)) r.classList.add('today');
+  });
 </script>
