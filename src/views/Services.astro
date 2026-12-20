@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getServices, getGroups, type Service } from '../data/services';
+import { breadcrumbSchema } from '../lib/schema';
+import { getLang, lp, ui } from '../i18n';
+
+const lang = getLang(Astro.url);
+const u = ui[lang];
+const services = getServices(lang);
+const groups = getGroups(lang);
+const crumbs = [
+  { name: u.home, path: lp(lang, '/') },
+  { name: u.services, path: lp(lang, '/services/') },
+];
+const grouped = (Object.keys(groups) as Service['group'][]).map((g) => ({
+  key: g,
+  label: groups[g],
+  items: services.filter((s) => s.group === g),
+}));
+const T = {
+  en: {
+    title: 'Typing, Visa & PRO Services in Sharjah',
+    description:
+      'All OnTime services: family, tourist, employment, golden, freelancer, maid and investor visas, Emirates ID, medical, attestation, translation, insurance, PRO and company setup in Sharjah.',
+    h1: 'Our services',
+    intro: 'Every government transaction in one place. Pick a service to see who it is for, the documents you need and how long it takes.',
+    ctaTitle: 'Not sure which service you need?',
+    ctaText: 'Tell us what you want to do on WhatsApp and we will point you to the right service and documents.',
+  },
+  ar: {
+    title: 'خدمات الطباعة والتأشيرات والمندوب في الشارقة',
+    description:
+      'جميع خدمات أون تايم: الإقامة العائلية، والتأشيرات السياحية، وتأشيرات العمل، والإقامة الذهبية، والعمل الحر، والعمالة المنزلية، والمستثمر، والهوية الإماراتية، والفحص الطبي، والتصديق، والترجمة، والتأمين، والمندوب، وتأسيس الشركات في الشارقة.',
+    h1: 'خدماتنا',
+    intro: 'كل المعاملات الحكومية في مكان واحد. اختر خدمة لتعرف لمن هي، والمستندات المطلوبة، والمدة التي تستغرقها.',
+    ctaTitle: 'لست متأكدًا من الخدمة التي تحتاجها؟',
+    ctaText: 'أخبرنا عبر واتساب بما تريد إنجازه وسنرشدك إلى الخدمة والمستندات المناسبة.',
+  },
+}[lang];
+---
+
+<Base title={T.title} description={T.description} schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
+  <PageHero title={T.h1} intro={T.intro} crumbs={crumbs} />
+  {
+    grouped.map((g, i) => (
+      <section class={`section ${i % 2 ? 'section--mist' : ''}`} id={g.key}>
+        <div class="container">
+          <h2>{g.label}</h2>
+          <div class="grid grid--3">
+            {g.items.map((s) => (
+              <ServiceCard service={s} />
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+  <CtaBand title={T.ctaTitle} text={T.ctaText} />
+</Base>

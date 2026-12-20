@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import settings from '../data/settings.json';
+import { breadcrumbSchema } from '../lib/schema';
+import { getLang, lp, ui, shop } from '../i18n';
+
+const lang = getLang(Astro.url);
+const u = ui[lang];
+const sh = shop[lang];
+const crumbs = [
+  { name: u.home, path: lp(lang, '/') },
+  { name: u.about, path: lp(lang, '/about/') },
+];
+const T = {
+  en: {
+    title: 'About Us',
+    description: `OnTime Typing Services is a typing and government services center in ${sh.area}, ${sh.city}. We handle visas, Emirates ID, attestation, PRO and company setup.`,
+    h1: 'About OnTime',
+    p1: `On Time Typing Services is a typing and government services center in ${sh.area}, ${sh.city}. We help families, workers and businesses with visas, Emirates ID, medical typing, attestation, translation, PRO work and company setup.`,
+    p2: 'Government paperwork can be confusing and slow. Our team knows the systems at ICP, MOHRE, MOFA and the other departments, so we can tell you exactly what you need, type it correctly and follow it up until it’s done.',
+    p3: 'We are open every day until 10 PM, so you can visit after work. You can also send your documents on WhatsApp and we will check them before you come in.',
+    logoAlt: 'On Time Typing Services logo',
+    address: 'Address:',
+    phone: 'Phone:',
+    email: 'Email:',
+    how: 'How we work',
+    values: [
+      { icon: 'speed', title: 'On time, every time', text: 'Our name is our promise. We submit fast and follow up until your transaction is done.' },
+      { icon: 'check', title: 'Right the first time', text: 'We check every document before we type, so you avoid rejections and repeat visits.' },
+      { icon: 'whatsapp', title: 'Always reachable', text: 'Send documents and get updates on WhatsApp, from morning until 10 PM.' },
+    ],
+  },
+  ar: {
+    title: 'من نحن',
+    description: `أون تايم لخدمات الطباعة مركز للطباعة والخدمات الحكومية في ${sh.area}، ${sh.city}. ننجز التأشيرات والهوية الإماراتية والتصديق وخدمات المندوب وتأسيس الشركات.`,
+    h1: 'عن أون تايم',
+    p1: `أون تايم لخدمات الطباعة مركز للطباعة والخدمات الحكومية في ${sh.area}، ${sh.city}. نساعد الأسر والعاملين والشركات في التأشيرات، والهوية الإماراتية، وطباعة الفحص الطبي، والتصديق، والترجمة، وخدمات المندوب، وتأسيس الشركات.`,
+    p2: 'قد تكون المعاملات الحكومية مربكة وبطيئة. فريقنا يعرف أنظمة الهيئة الاتحادية للهوية والجنسية، ووزارة الموارد البشرية، ووزارة الخارجية، وسائر الجهات، لذلك نخبرك بالضبط بما تحتاجه، ونطبعه بشكل صحيح، ونتابعه حتى ينتهي.',
+    p3: 'نحن مفتوحون يوميًا حتى 10 مساءً، لتتمكن من زيارتنا بعد العمل. ويمكنك أيضًا إرسال مستنداتك عبر واتساب وسنراجعها قبل حضورك.',
+    logoAlt: 'شعار أون تايم لخدمات الطباعة',
+    address: 'العنوان:',
+    phone: 'الهاتف:',
+    email: 'البريد الإلكتروني:',
+    how: 'طريقة عملنا',
+    values: [
+      { icon: 'speed', title: 'في الوقت، كل مرة', text: 'اسمنا وعدنا. نقدّم بسرعة ونتابع حتى تنتهي معاملتك.' },
+      { icon: 'check', title: 'صحيح من المرة الأولى', text: 'نراجع كل مستند قبل الطباعة، لتتجنب الرفض وتكرار الزيارات.' },
+      { icon: 'whatsapp', title: 'متاحون دائمًا', text: 'أرسل مستنداتك واستلم التحديثات عبر واتساب، من الصباح حتى 10 مساءً.' },
+    ],
+  },
+}[lang];
+---
+
+<Base title={T.title} description={T.description} schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
+  <PageHero title={T.h1} intro={sh.slogan} crumbs={crumbs} />
+  <section class="section">
+    <div class="container two-col">
+      <div class="prose">
+        <p class="lead">{T.p1}</p>
+        <p>{T.p2}</p>
+        <p>{T.p3}</p>
+      </div>
+      <div class="box">
+        <img src="/brand/ontime-logo-color.svg" alt={T.logoAlt} width="260" height="90" />
+        <p style="margin-top:1rem"><strong>{T.address}</strong> {sh.address}</p>
+        <p><strong>{T.phone}</strong> <span class="ltr">{settings.phone}</span></p>
+        <p style="margin:0"><strong>{T.email}</strong> <span class="ltr">{settings.email}</span></p>
+      </div>
+    </div>
+  </section>
+  <section class="section section--mist">
+    <div class="container">
+      <h2>{T.how}</h2>
+      <div class="grid grid--3">
+        {
+          T.values.map((v) => (
+            <div class="card">
+              <span class="icon-badge">
+                <Icon name={v.icon} />
+              </span>
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

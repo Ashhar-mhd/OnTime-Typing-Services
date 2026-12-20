@@ -24,6 +24,15 @@ Staff without a GitHub account can be invited by email from the project's settin
 - Check news against official sources (ICP, GDRFA, MOHRE, MOFA) before publishing.
 - Keep the summary under 170 characters. It is what Google shows.
 
+## Arabic version (every page, every post)
+
+The site is in English at `/` and Arabic at `/ar/`. Every page and every post must exist in both languages.
+
+- **Posts:** English in `src/content/updates/<file>.md`, Arabic in `src/content/updates/ar/<same file name>.md`. Using the same file name links the two versions (language switch and hreflang).
+- **Services:** English in `src/data/services.ts`, Arabic in `src/data/services-ar.ts` (same slug). The build fails if a service has no Arabic text.
+- **Pages:** each page lives once in `src/views/` with its English and Arabic text side by side. `src/pages/<page>.astro` and `src/pages/ar/<page>.astro` both render it. A new page needs both files.
+- **Shared words** (menu, footer, buttons, days) are in `src/i18n/index.ts`.
+
 ## Developing
 
 ```bash

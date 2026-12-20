@@ -1,0 +1,10 @@
+---
+import View from '../../../../views/UpdatesType.astro';
+import { postTypes, type PostType } from '../../../../data/postTypes';
+
+export function getStaticPaths() {
+  return Object.keys(postTypes).map((type) => ({ params: { type } }));
+}
+---
+
+<View type={Astro.params.type as PostType} />

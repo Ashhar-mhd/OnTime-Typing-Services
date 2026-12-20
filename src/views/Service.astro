@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import PostCard from '../components/PostCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getServices } from '../data/services';
+import { getUpdates } from '../lib/posts';
+import { breadcrumbSchema, faqSchema, telLink, waLink } from '../lib/schema';
+import settings from '../data/settings.json';
+import { getLang, lp, ui, shop } from '../i18n';
+
+interface Props {
+  slug: string;
+}
+const lang = getLang(Astro.url);
+const u = ui[lang];
+const sh = shop[lang];
+const services = getServices(lang);
+const service = services.find((s) => s.slug === Astro.props.slug)!;
+const crumbs = [
+  { name: u.home, path: lp(lang, '/') },
+  { name: u.services, path: lp(lang, '/services/') },
+  { name: service.name, path: lp(lang, `/services/${service.slug}/`) },
+];
+const related = services.filter((s) => s.group === service.group && s.slug !== service.slug).slice(0, 3);
+const guides = (await getUpdates({ lang })).filter((p) => p.data.service === service.slug).slice(0, 3);
+
+const T = {
+  en: {
+    title: `${service.name} in Sharjah`,
+    description: `${service.short} Documents, steps and timing for ${service.name.toLowerCase()} at OnTime Typing Services, Al Qasimia, Sharjah.`,
+    msg: `Hello OnTime, I need help with ${service.name.toLowerCase()}.`,
+    ask: 'Ask on WhatsApp',
+    who: 'Who it’s for',
+    docs: 'Documents you’ll need',
+    how: 'How it works',
+    questions: 'Questions',
+    note: 'Rules and fees change often. Message us for the latest requirements before you visit.',
+    timing: 'Typical timing',
+    send: 'Send documents',
+    visit: 'Visit us',
+    open: 'Open daily until 10 PM',
+    guides: `Guides and updates on ${service.name.toLowerCase()}`,
+    related: 'Related services',
+  },
+  ar: {
+    title: `${service.name} في الشارقة`,
+    description: `${service.short} المستندات والخطوات والمدة لخدمة ${service.name} لدى أون تايم لخدمات الطباعة، القاسمية، الشارقة.`,
+    msg: `مرحبًا أون تايم، أحتاج مساعدة في ${service.name}.`,
+    ask: 'اسأل عبر واتساب',
+    who: 'لمن هذه الخدمة',
+    docs: 'المستندات المطلوبة',
+    how: 'خطوات الخدمة',
+    questions: 'أسئلة شائعة',
+    note: 'تتغير الأنظمة والرسوم باستمرار. راسلنا لمعرفة أحدث المتطلبات قبل زيارتك.',
+    timing: 'المدة المعتادة',
+    send: 'أرسل المستندات',
+    visit: 'زورونا',
+    open: 'مفتوح يوميًا حتى 10 مساءً',
+    guides: `أدلة ومستجدات عن ${service.name}`,
+    related: 'خدمات ذات صلة',
+  },
+}[lang];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.name,
+  description: service.short,
+  serviceType: service.name,
+  inLanguage: lang,
+  provider: { '@id': new URL('/#business', Astro.site).href },
+  areaServed: { '@type': 'City', name: sh.city },
+};
+---
+
+<Base title={T.title} description={T.description} schema={[serviceSchema, faqSchema(service.faqs), breadcrumbSchema(Astro.site!, crumbs)]}>
+  <PageHero title={T.title} intro={service.short} crumbs={crumbs}>
+    <div class="btn-row" style="margin-top:1.5rem">
+      <a class="btn btn--wa" href={waLink(T.msg)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {T.ask}</a>
+      <a class="btn btn--ghost" href={telLink}><Icon name="phone" /> {u.callUs}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <p class="lead">{service.intro}</p>
+
+        <h2>{T.who}</h2>
+        <ul class="checklist">{service.who.map((w) => <li>{w}</li>)}</ul>
+
+        <h2 style="margin-top:2.5rem">{T.docs}</h2>
+        <ul class="checklist">{service.documents.map((d) => <li>{d}</li>)}</ul>
+
+        <h2 style="margin-top:2.5rem">{T.how}</h2>
+        <ol class="steps">{service.steps.map((s) => <li>{s}</li>)}</ol>
+
+        <h2 style="margin-top:2.5rem">{T.questions}</h2>
+        {
+          service.faqs.map((f) => (
+            <details class="faq">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+        <p class="post-meta" style="margin-top:1.5rem">{T.note}</p>
+      </div>
+      <aside>
+        <div class="sticky">
+          <div class="box box--teal">
+            <h3><Icon name="clock" size={20} /> {T.timing}</h3>
+            <p>{service.timing}</p>
+            <a class="btn btn--wa" href={waLink(T.msg)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {T.send}</a>
+          </div>
+          <div class="box" style="margin-top:1rem">
+            <h3>{T.visit}</h3>
+            <p style="margin:0">{sh.address}<br />{T.open}</p>
+            <p style="margin:.75rem 0 0"><a href={settings.mapsLink} target="_blank" rel="noopener">{u.getDirections} {u.arrow}</a></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {
+    guides.length > 0 && (
+      <section class="section section--mist">
+        <div class="container">
+          <h2>{T.guides}</h2>
+          <div class="grid grid--3">
+            {guides.map((p) => (
+              <PostCard post={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    related.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <h2>{T.related}</h2>
+          <div class="grid grid--3">
+            {related.map((s) => (
+              <ServiceCard service={s} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+  <CtaBand message={T.msg} />
+</Base>

@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import settings from '../data/settings.json';
+import { getLang, shop } from '../i18n';
+
+const lang = getLang(Astro.url);
+const sh = shop[lang];
+const T = {
+  en: {
+    title: 'Terms of Use',
+    description: 'Terms for using the OnTime Typing Services website.',
+    h1: 'Terms of use',
+    paras: [
+      'The information on this website, including our daily updates, guides and FAQs, is general guidance. UAE rules, fees and processing times change often, so always confirm the latest requirements with us before you apply.',
+      'Government fees are set by the authorities and are paid in addition to our service charges. Approval of any application is decided by the relevant government department.',
+      'We are not affiliated with any government authority. Agency names are mentioned only to describe the transactions we help with.',
+    ],
+    contactA: `For questions, contact ${sh.name} at `,
+  },
+  ar: {
+    title: 'شروط الاستخدام',
+    description: 'شروط استخدام موقع أون تايم لخدمات الطباعة.',
+    h1: 'شروط الاستخدام',
+    paras: [
+      'المعلومات الواردة في هذا الموقع، بما فيها المستجدات اليومية والأدلة والأسئلة الشائعة، إرشادات عامة. تتغير أنظمة الإمارات ورسومها ومدد إنجاز المعاملات باستمرار، لذا تأكد دائمًا من أحدث المتطلبات معنا قبل التقديم.',
+      'تحدد الجهات الحكومية رسومها، وتُدفع بالإضافة إلى رسوم خدماتنا. والموافقة على أي طلب قرار تتخذه الجهة الحكومية المختصة.',
+      'لسنا تابعين لأي جهة حكومية. تُذكر أسماء الجهات فقط لوصف المعاملات التي نساعد فيها.',
+    ],
+    contactA: `للاستفسارات، تواصل مع ${sh.name} على `,
+  },
+}[lang];
+---
+
+<Base title={T.title} description={T.description}>
+  <PageHero title={T.h1} />
+  <section class="section">
+    <div class="container prose">
+      {T.paras.map((p) => <p>{p}</p>)}
+      <p>{T.contactA}<a href={`mailto:${settings.email}`} class="ltr">{settings.email}</a>.</p>
+    </div>
+  </section>
+</Base>

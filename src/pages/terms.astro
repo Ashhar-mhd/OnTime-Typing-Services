@@ -1,17 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import settings from '../data/settings.json';
+import View from '../views/Terms.astro';
 ---
 
-<Base title="Terms of Use" description="Terms for using the OnTime Typing Services website.">
-  <PageHero title="Terms of use" />
-  <section class="section">
-    <div class="container prose">
-      <p>The information on this website, including our daily updates, guides and FAQs, is general guidance. UAE rules, fees and processing times change often, so always confirm the latest requirements with us before you apply.</p>
-      <p>Government fees are set by the authorities and are paid in addition to our service charges. Approval of any application is decided by the relevant government department.</p>
-      <p>We are not affiliated with any government authority. Agency names are mentioned only to describe the transactions we help with.</p>
-      <p>For questions, contact {settings.name} at <a href={`mailto:${settings.email}`}>{settings.email}</a>.</p>
-    </div>
-  </section>
-</Base>
+<View />

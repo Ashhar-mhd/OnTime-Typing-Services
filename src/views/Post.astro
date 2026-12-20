@@ -1,0 +1,141 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PostCard from '../components/PostCard.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { postSlug } from '../lib/posts';
+import { getPostTypes } from '../data/postTypes';
+import { getServices } from '../data/services';
+import { breadcrumbSchema, waLink } from '../lib/schema';
+import { getLang, lp, ui, shop, fmtDate } from '../i18n';
+
+interface Props {
+  post: CollectionEntry<'updates'>;
+  posts: CollectionEntry<'updates'>[];
+  /** Does this post exist in the other language? */
+  hasTwin: boolean;
+}
+const { post, posts, hasTwin } = Astro.props;
+const lang = getLang(Astro.url);
+const other = lang === 'ar' ? 'en' : 'ar';
+const u = ui[lang];
+const sh = shop[lang];
+const { Content } = await render(post);
+const t = getPostTypes(lang)[post.data.type];
+const service = post.data.service ? getServices(lang).find((s) => s.slug === post.data.service) : undefined;
+const slug = postSlug(post);
+const more = posts.filter((p) => p.id !== post.id).slice(0, 3);
+const url = lp(lang, `/updates/${slug}/`);
+const altPath = hasTwin ? lp(other, `/updates/${slug}/`) : lp(other, '/updates/');
+const crumbs = [
+  { name: u.home, path: lp(lang, '/') },
+  { name: u.updates, path: lp(lang, '/updates/') },
+  { name: post.data.title, path: url },
+];
+const T = {
+  en: {
+    help: 'Need help with this?',
+    helpText: 'Send us your documents on WhatsApp. We check them for free.',
+    msg: `Hello OnTime, I read "${post.data.title}" and need help.`,
+    related: 'Related service',
+    seeSteps: 'See documents and steps',
+    more: 'More updates',
+  },
+  ar: {
+    help: 'تحتاج مساعدة في هذا؟',
+    helpText: 'أرسل لنا مستنداتك عبر واتساب. نراجعها مجانًا.',
+    msg: `مرحبًا أون تايم، قرأت «${post.data.title}» وأحتاج مساعدة.`,
+    related: 'خدمة ذات صلة',
+    seeSteps: 'اطّلع على المستندات والخطوات',
+    more: 'مستجدات أخرى',
+  },
+}[lang];
+const article = {
+  '@context': 'https://schema.org',
+  '@type': post.data.type === 'daily-brief' ? 'NewsArticle' : 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  inLanguage: lang,
+  datePublished: post.data.date.toISOString(),
+  dateModified: post.data.date.toISOString(),
+  image: [new URL(post.data.image ?? '/brand/og-default.png', Astro.site).href],
+  author: { '@type': 'Organization', name: sh.name, url: new URL(lp(lang, '/'), Astro.site).href },
+  publisher: { '@id': new URL('/#business', Astro.site).href },
+  mainEntityOfPage: new URL(url, Astro.site).href,
+};
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  image={post.data.image}
+  type="article"
+  altPath={altPath}
+  schema={[article, breadcrumbSchema(Astro.site!, crumbs)]}
+>
+  <PageHero title={post.data.title} crumbs={crumbs.slice(0, 2).concat([{ name: t.label, path: url }])}>
+    <p class="meta">
+      <span class={`chip chip--${post.data.type}`}>{t.label}</span>
+      <time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date, lang, 'long')}</time>
+    </p>
+  </PageHero>
+  <section class="section">
+    <div class="container two-col">
+      <article class="prose">
+        {post.data.image && <img src={post.data.image} alt="" class="cover" />}
+        <p class="lead">{post.data.description}</p>
+        <Content />
+      </article>
+      <aside>
+        <div class="sticky">
+          <div class="box box--teal">
+            <h3>{T.help}</h3>
+            <p>{T.helpText}</p>
+            <a class="btn btn--wa" href={waLink(T.msg)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {u.whatsappUs}</a>
+          </div>
+          {
+            service && (
+              <a class="card" href={lp(lang, `/services/${service.slug}/`)} style="margin-top:1rem">
+                <span class="post-meta">{T.related}</span>
+                <h3>{service.name}</h3>
+                <p>{service.short}</p>
+                <span class="more">{T.seeSteps} {u.arrow}</span>
+              </a>
+            )
+          }
+        </div>
+      </aside>
+    </div>
+  </section>
+  {
+    more.length > 0 && (
+      <section class="section section--mist">
+        <div class="container">
+          <h2>{T.more}</h2>
+          <div class="grid grid--3">
+            {more.map((p) => (
+              <PostCard post={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+  <CtaBand />
+</Base>
+
+<style>
+  .meta {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-top: 0.75rem !important;
+    font-size: 0.95rem !important;
+  }
+  .cover {
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+  }
+</style>

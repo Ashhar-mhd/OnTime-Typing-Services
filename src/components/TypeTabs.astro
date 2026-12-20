@@ -1,15 +1,17 @@
 ---
-import { postTypes } from '../data/postTypes';
+import { getPostTypes } from '../data/postTypes';
+import { getLang, lp, ui } from '../i18n';
 interface Props {
   active?: string;
 }
 const { active = 'all' } = Astro.props;
-const tabs = [{ key: 'all', label: 'All', href: '/updates/' }].concat(
-  Object.entries(postTypes).map(([k, v]) => ({ key: k, label: v.plural, href: `/updates/type/${k}/` })),
+const lang = getLang(Astro.url);
+const tabs = [{ key: 'all', label: ui[lang].all, href: lp(lang, '/updates/') }].concat(
+  Object.entries(getPostTypes(lang)).map(([k, v]) => ({ key: k, label: v.plural, href: lp(lang, `/updates/type/${k}/`) })),
 );
 ---
 
-<nav class="tabs" aria-label="Filter updates">
+<nav class="tabs" aria-label={ui[lang].filterUpdates}>
   {
     tabs.map((t) => (
       <a href={t.href} aria-current={t.key === active ? 'page' : undefined}>

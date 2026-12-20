@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PostCard from '../components/PostCard.astro';
+import TypeTabs from '../components/TypeTabs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getUpdates } from '../lib/posts';
+import { getPostTypes, type PostType } from '../data/postTypes';
+import { breadcrumbSchema } from '../lib/schema';
+import { getLang, lp, ui } from '../i18n';
+
+interface Props {
+  type: PostType;
+}
+const { type } = Astro.props;
+const lang = getLang(Astro.url);
+const u = ui[lang];
+const t = getPostTypes(lang)[type];
+const posts = (await getUpdates({ lang })).filter((p) => p.data.type === type);
+const crumbs = [
+  { name: u.home, path: lp(lang, '/') },
+  { name: u.updates, path: lp(lang, '/updates/') },
+  { name: t.plural, path: lp(lang, `/updates/type/${type}/`) },
+];
+const T = {
+  en: { title: `${t.plural} | UAE Visa Updates`, description: `${t.blurb} From OnTime Typing Services, Sharjah.`, empty: 'No posts yet.' },
+  ar: { title: `${t.plural} | مستجدات التأشيرات في الإمارات`, description: `${t.blurb} من أون تايم لخدمات الطباعة، الشارقة.`, empty: 'لا توجد منشورات بعد.' },
+}[lang];
+---
+
+<Base title={T.title} description={T.description} schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
+  <PageHero title={t.plural} intro={t.blurb} crumbs={crumbs} />
+  <section class="section">
+    <div class="container">
+      <TypeTabs active={type} />
+      {posts.length === 0 ? <p>{T.empty}</p> : <div class="grid grid--3">{posts.map((p) => <PostCard post={p} />)}</div>}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

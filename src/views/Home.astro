@@ -1,0 +1,352 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import PostCard from '../components/PostCard.astro';
+import Hours from '../components/Hours.astro';
+import CtaBand from '../components/CtaBand.astro';
+import settings from '../data/settings.json';
+import { getServices } from '../data/services';
+import { getPostTypes } from '../data/postTypes';
+import { getUpdates } from '../lib/posts';
+import { telLink, waLink } from '../lib/schema';
+import { getLang, lp, ui, shop } from '../i18n';
+
+const lang = getLang(Astro.url);
+const u = ui[lang];
+const sh = shop[lang];
+const services = getServices(lang);
+const featured = ['golden-visa', 'family-visa', 'tourist-visa', 'employment-visa', 'emirates-id', 'attestation'].map(
+  (s) => services.find((x) => x.slug === s)!,
+);
+const latest = (await getUpdates({ pinnedFirst: true, lang })).slice(0, 3);
+const typeLabels = Object.values(getPostTypes(lang)).map((t) => t.label);
+
+const T = {
+  en: {
+    title: 'On Time Typing Services | Visa & Typing Center in Al Qasimia, Sharjah',
+    description:
+      'Visa, Emirates ID, medical typing, attestation, PRO and company setup services in Al Qasimia, Sharjah. Fast, checked and tracked on WhatsApp. Open 7 days until 10 PM.',
+    eyebrow: `Typing center in ${sh.area}, ${sh.city}`,
+    h1a: 'Visa and government services, ',
+    h1b: 'done on time.',
+    lead: 'Family, tourist, employment and Golden visas, Emirates ID, medical, attestation, translation, PRO and company setup. One counter, every government service.',
+    notice: 'Notice:',
+    card: ['Same-day typing and submission', 'Free document check on WhatsApp', 'Open 7 days until 10 PM', 'All UAE government departments'],
+    svcEyebrow: 'Our services',
+    svcTitle: 'What can we help you with?',
+    allSvc: `All ${services.length} services`,
+    whyEyebrow: 'Why OnTime',
+    whyTitle: 'Your time matters. So we don’t waste it.',
+    reasons: [
+      { icon: 'speed', title: 'Fast service', text: 'Most applications are typed and submitted the same day you bring the documents.' },
+      { icon: 'whatsapp', title: 'Updates on WhatsApp', text: 'Send documents and get status updates without coming back to the counter.' },
+      { icon: 'check', title: 'Checked before submission', text: 'We check every file first, so you avoid rejections, fines and repeat visits.' },
+      { icon: 'clock', title: 'Open late, 7 days', text: 'Open until 10 PM every day, including Sunday afternoons.' },
+    ],
+    updEyebrow: 'Daily updates',
+    updTitle: 'Latest from OnTime',
+    updLead: `${typeLabels.join(', ')}: new posts every day on visas, IDs and UAE rules.`,
+    allUpd: 'All updates',
+    govEyebrow: 'Government services',
+    govTitle: 'We work with every UAE government department',
+    govLead: 'From residence and labour to courts and municipality, we type and follow up your transaction.',
+    agencies: ['ICP', 'GDRFA', 'MOHRE / Tasheel', 'AMER', 'MOFA', 'Ministry of Justice', 'Sharjah Police', 'Sharjah Municipality', 'Emirates Health Services'],
+    visitEyebrow: 'Visit us',
+    visitTitle: `Find us in ${sh.area}`,
+  },
+  ar: {
+    title: 'أون تايم لخدمات الطباعة | مركز طباعة وتأشيرات في القاسمية، الشارقة',
+    description:
+      'خدمات التأشيرات والهوية الإماراتية والفحص الطبي والتصديق وخدمات المندوب وتأسيس الشركات في القاسمية، الشارقة. سرعة ومراجعة ومتابعة عبر واتساب. مفتوح 7 أيام حتى 10 مساءً.',
+    eyebrow: `مركز طباعة في ${sh.area}، ${sh.city}`,
+    h1a: 'خدمات التأشيرات والمعاملات الحكومية، ',
+    h1b: 'في الوقت المحدد.',
+    lead: 'الإقامة العائلية، والتأشيرات السياحية، وتأشيرات العمل، والإقامة الذهبية، والهوية الإماراتية، والفحص الطبي، والتصديق، والترجمة، وخدمات المندوب، وتأسيس الشركات. نافذة واحدة لكل المعاملات الحكومية.',
+    notice: 'تنبيه:',
+    card: ['طباعة وتقديم في اليوم نفسه', 'مراجعة مجانية للمستندات عبر واتساب', 'مفتوح 7 أيام حتى 10 مساءً', 'جميع الجهات الحكومية في الإمارات'],
+    svcEyebrow: 'خدماتنا',
+    svcTitle: 'كيف يمكننا مساعدتك؟',
+    allSvc: `جميع الخدمات (${services.length})`,
+    whyEyebrow: 'لماذا أون تايم',
+    whyTitle: 'وقتك مهم، لذلك لا نضيّعه.',
+    reasons: [
+      { icon: 'speed', title: 'خدمة سريعة', text: 'تُطبع معظم الطلبات وتُقدَّم في اليوم نفسه الذي تحضر فيه المستندات.' },
+      { icon: 'whatsapp', title: 'تحديثات عبر واتساب', text: 'أرسل مستنداتك واستلم تحديثات الحالة دون العودة إلى المكتب.' },
+      { icon: 'check', title: 'مراجعة قبل التقديم', text: 'نراجع كل ملف أولًا، لتتجنب الرفض والغرامات وتكرار الزيارات.' },
+      { icon: 'clock', title: 'مفتوح حتى وقت متأخر، 7 أيام', text: 'مفتوح حتى 10 مساءً يوميًا، بما في ذلك عصر يوم الأحد.' },
+    ],
+    updEyebrow: 'مستجدات يومية',
+    updTitle: 'آخر مستجدات أون تايم',
+    updLead: `${typeLabels.join('، ')}: منشورات جديدة كل يوم عن التأشيرات والهوية وأنظمة الإمارات.`,
+    allUpd: 'جميع المستجدات',
+    govEyebrow: 'الخدمات الحكومية',
+    govTitle: 'نتعامل مع جميع الجهات الحكومية في الإمارات',
+    govLead: 'من الإقامة والعمل إلى المحاكم والبلدية، نطبع معاملتك ونتابعها.',
+    agencies: [
+      'الهيئة الاتحادية للهوية والجنسية',
+      'الإدارة العامة للإقامة وشؤون الأجانب',
+      'وزارة الموارد البشرية / تسهيل',
+      'آمر',
+      'وزارة الخارجية',
+      'وزارة العدل',
+      'شرطة الشارقة',
+      'بلدية الشارقة',
+      'مؤسسة الإمارات للخدمات الصحية',
+    ],
+    visitEyebrow: 'زورونا',
+    visitTitle: `موقعنا في ${sh.area}`,
+  },
+}[lang];
+---
+
+<Base title={T.title} description={T.description}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">{T.eyebrow}</span>
+        <h1>{T.h1a}<span class="hl">{T.h1b}</span></h1>
+        <p class="slogan">{sh.slogan}</p>
+        <p class="lead">{T.lead}</p>
+        <div class="btn-row">
+          <a class="btn btn--wa" href={waLink(u.waHello)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {u.whatsappUs}</a>
+          <a class="btn btn--ghost" href={telLink}><Icon name="phone" /> <span class="ltr">{settings.phone}</span></a>
+        </div>
+        {settings.notice && <p class="notice"><strong>{T.notice}</strong> {settings.notice}</p>}
+      </div>
+      <div class="hero-card">
+        <img src="/brand/ontime-icon-white.svg" alt="" width="120" height="120" class="hero-icon" />
+        <ul>
+          {T.card.map((c) => <li><Icon name="check" size={18} /> {c}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">{T.svcEyebrow}</span>
+          <h2>{T.svcTitle}</h2>
+        </div>
+        <a class="btn btn--ghost" href={lp(lang, '/services/')}>{T.allSvc} <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid--3">
+        {featured.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">{T.whyEyebrow}</span>
+        <h2>{T.whyTitle}</h2>
+      </div>
+      <div class="grid grid--4">
+        {
+          T.reasons.map((r) => (
+            <div class="card">
+              <span class="icon-badge">
+                <Icon name={r.icon} />
+              </span>
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">{T.updEyebrow}</span>
+          <h2>{T.updTitle}</h2>
+          <p class="lead">{T.updLead}</p>
+        </div>
+        <a class="btn btn--ghost" href={lp(lang, '/updates/')}>{T.allUpd} <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid--3">
+        {latest.map((p) => <PostCard post={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">{T.govEyebrow}</span>
+        <h2>{T.govTitle}</h2>
+        <p class="lead">{T.govLead}</p>
+      </div>
+      <ul class="agencies">
+        {T.agencies.map((a) => <li>{a}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container visit">
+      <div>
+        <span class="eyebrow">{T.visitEyebrow}</span>
+        <h2>{T.visitTitle}</h2>
+        <p class="lead">{sh.address}</p>
+        <div class="box">
+          <h3><Icon name="clock" size={20} /> {u.openingHours}</h3>
+          <Hours />
+        </div>
+        <div class="btn-row" style="margin-top:1.25rem">
+          <a class="btn btn--primary" href={settings.mapsLink} target="_blank" rel="noopener"><Icon name="pin" /> {u.getDirections}</a>
+        </div>
+      </div>
+      <iframe
+        class="map"
+        title={u.mapTitle}
+        src={settings.mapEmbed}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero {
+    background: linear-gradient(180deg, #ffffff 0%, var(--mist) 100%);
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    padding: clamp(3rem, 8vw, 6rem) 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    inset-inline-end: -8%;
+    width: 560px;
+    height: 560px;
+    background: url('/brand/ontime-icon-color.svg') center / contain no-repeat;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+  @media (max-width: 760px) {
+    .hero::after {
+      width: 300px;
+      height: 300px;
+      top: -60px;
+      inset-inline-end: -120px;
+      opacity: 0.05;
+    }
+  }
+  .hero-inner {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  @media (min-width: 900px) {
+    .hero-inner {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+  .hero h1 {
+    color: var(--navy);
+  }
+  .hl {
+    color: var(--teal);
+  }
+  .slogan {
+    font-family: var(--head);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.3rem;
+    color: var(--tagline);
+    margin-bottom: 0.75rem;
+  }
+  .hero .lead {
+    color: var(--muted);
+    margin-bottom: 1.75rem;
+  }
+  .notice {
+    margin-top: 1.5rem;
+    background: #e0f4f8;
+    border: 1px solid #b5e3ee;
+    color: var(--deep-teal);
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+  }
+  .hero-card {
+    background: linear-gradient(180deg, #00809e 0%, #0e4f5c 55%, #0b1112 100%);
+    border-radius: 22px;
+    padding: 2rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+  .hero-icon {
+    width: 96px;
+    margin-bottom: 1.25rem;
+  }
+  .hero-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.8rem;
+    color: var(--white);
+    font-weight: 600;
+  }
+  .hero-card li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .hero-card :global(svg) {
+    color: var(--cyan);
+    flex: none;
+  }
+  .agencies {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .agencies li {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    font-family: var(--head);
+    font-weight: 600;
+    color: var(--deep-teal);
+  }
+  .visit {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 900px) {
+    .visit {
+      grid-template-columns: 1fr 1.2fr;
+      align-items: start;
+    }
+  }
+  .visit h3 {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .map {
+    width: 100%;
+    min-height: 420px;
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+</style>

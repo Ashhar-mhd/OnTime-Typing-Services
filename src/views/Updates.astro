@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PostCard from '../components/PostCard.astro';
+import TypeTabs from '../components/TypeTabs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getUpdates } from '../lib/posts';
+import { breadcrumbSchema } from '../lib/schema';
+import { getLang, lp, ui } from '../i18n';
+
+const lang = getLang(Astro.url);
+const u = ui[lang];
+const posts = await getUpdates({ pinnedFirst: true, lang });
+const crumbs = [
+  { name: u.home, path: lp(lang, '/') },
+  { name: u.updates, path: lp(lang, '/updates/') },
+];
+const T = {
+  en: {
+    title: 'Daily UAE Visa Updates, FAQs & Guides',
+    description:
+      'Daily briefs on UAE visa and government news, answers to common questions, and step-by-step service guides from OnTime Typing Services, Sharjah.',
+    h1: 'Daily updates',
+    intro: 'UAE visa and government news, answers to the questions we hear every day, and simple step-by-step guides.',
+    empty: 'No updates yet. Check back soon.',
+  },
+  ar: {
+    title: 'مستجدات التأشيرات اليومية في الإمارات وأسئلة وأدلة',
+    description:
+      'موجز يومي لأخبار التأشيرات والخدمات الحكومية في الإمارات، وإجابات عن الأسئلة الشائعة، وأدلة الخدمات خطوة بخطوة من أون تايم لخدمات الطباعة، الشارقة.',
+    h1: 'المستجدات اليومية',
+    intro: 'أخبار التأشيرات والخدمات الحكومية في الإمارات، وإجابات عن الأسئلة التي نسمعها كل يوم، وأدلة بسيطة خطوة بخطوة.',
+    empty: 'لا توجد مستجدات بعد. عد قريبًا.',
+  },
+}[lang];
+---
+
+<Base title={T.title} description={T.description} schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
+  <PageHero title={T.h1} intro={T.intro} crumbs={crumbs} />
+  <section class="section">
+    <div class="container">
+      <TypeTabs active="all" />
+      {posts.length === 0 ? <p>{T.empty}</p> : <div class="grid grid--3">{posts.map((p) => <PostCard post={p} />)}</div>}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

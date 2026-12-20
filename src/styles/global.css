@@ -264,7 +264,7 @@ a.card:hover {
 }
 .prose ul,
 .prose ol {
-  padding-left: 1.3rem;
+  padding-inline-start: 1.3rem;
 }
 .prose li {
   margin-bottom: 0.35rem;
@@ -272,9 +272,10 @@ a.card:hover {
 .prose blockquote {
   margin: 1.5rem 0;
   padding: 1rem 1.25rem;
-  border-left: 4px solid var(--teal);
+  border-inline-start: 4px solid var(--teal);
   background: var(--mist);
-  border-radius: 0 10px 10px 0;
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
 }
 
 /* Lists with checks */
@@ -286,13 +287,13 @@ a.card:hover {
   gap: 0.6rem;
 }
 .checklist li {
-  padding-left: 1.9rem;
+  padding-inline-start: 1.9rem;
   position: relative;
 }
 .checklist li::before {
   content: '';
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0.2rem;
   width: 1.2rem;
   height: 1.2rem;
@@ -311,7 +312,7 @@ a.card:hover {
 }
 .steps li {
   counter-increment: step;
-  padding-left: 2.6rem;
+  padding-inline-start: 2.6rem;
   position: relative;
   min-height: 2rem;
   padding-top: 0.2rem;
@@ -319,7 +320,7 @@ a.card:hover {
 .steps li::before {
   content: counter(step);
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   width: 2rem;
   height: 2rem;
@@ -433,11 +434,11 @@ details.faq p {
   border-bottom: 1px solid rgba(127, 127, 127, 0.18);
 }
 .hours td:last-child {
-  text-align: right;
+  text-align: end;
 }
 .hours td.time {
   white-space: nowrap;
-  padding-left: 1rem;
+  padding-inline-start: 1rem;
 }
 .hours tr.today td {
   font-weight: 700;
@@ -454,14 +455,14 @@ details.faq p {
 }
 .skip {
   position: absolute;
-  left: -999px;
+  inset-inline-start: -999px;
   top: 0;
   background: var(--white);
   padding: 0.5rem 1rem;
   z-index: 100;
 }
 .skip:focus {
-  left: 1rem;
+  inset-inline-start: 1rem;
 }
 :focus-visible {
   outline: 3px solid var(--cyan);
@@ -475,4 +476,37 @@ details.faq p {
   .grid--3 {
     grid-template-columns: 1fr;
   }
+}
+
+/* Arabic (right-to-left) */
+[dir='rtl'] {
+  --head: 'Cairo', 'Exo 2', system-ui, sans-serif;
+  --body: 'Cairo', 'Inter', system-ui, sans-serif;
+}
+[dir='rtl'] body {
+  line-height: 1.8;
+}
+[dir='rtl'] h1,
+[dir='rtl'] h2,
+[dir='rtl'] h3 {
+  line-height: 1.4;
+}
+/* Letter spacing breaks joined Arabic letters. */
+[dir='rtl'] * {
+  letter-spacing: 0 !important;
+}
+/* Arabic has no italics: keep the slogan upright. */
+[dir='rtl'] .slogan {
+  font-style: normal !important;
+}
+[dir='rtl'] svg[data-icon='arrow'] {
+  transform: scaleX(-1);
+}
+/* Latin bits (phone numbers, emails) keep their own direction. */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+[dir='rtl'] .eyebrow {
+  font-style: normal !important;
 }

@@ -1,12 +1,14 @@
 ---
 import Icon from './Icon.astro';
 import { telLink, waLink } from '../lib/schema';
+import { getLang, ui } from '../i18n';
+const t = ui[getLang(Astro.url)];
 ---
 
-<a href={telLink} class="bubble bubble--call" aria-label="Call us">
+<a href={telLink} class="bubble bubble--call" aria-label={t.callUs}>
   <Icon name="phone" size={24} />
 </a>
-<a href={waLink()} class="bubble bubble--wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<a href={waLink(t.waHello)} class="bubble bubble--wa" target="_blank" rel="noopener" aria-label={t.chatWa}>
   <Icon name="whatsapp" size={30} />
 </a>
 
