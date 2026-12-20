@@ -1,5 +1,8 @@
 // Service pages. Each entry becomes /services/<slug>/.
 // Keep facts general: rules and fees change often, so pages point people to WhatsApp for current details.
+// Every service also needs its Arabic text in services-ar.ts.
+import { servicesAr, groupsAr } from './services-ar';
+import type { Lang } from '../i18n';
 
 export type Service = {
   slug: string;
@@ -411,3 +414,16 @@ export const services: Service[] = [
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
+
+// Services in a language. Arabic text lives in services-ar.ts.
+
+export const getServices = (lang: Lang): Service[] =>
+  lang === 'ar'
+    ? services.map((s) => {
+        const ar = servicesAr[s.slug];
+        if (!ar) throw new Error(`Missing Arabic text for service "${s.slug}" in services-ar.ts`);
+        return { ...s, ...ar };
+      })
+    : services;
+
+export const getGroups = (lang: Lang) => (lang === 'ar' ? groupsAr : groups);

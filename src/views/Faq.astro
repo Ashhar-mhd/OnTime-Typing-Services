@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getServices } from '../data/services';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+import { getLang, lp, ui, shop } from '../i18n';
+
+const lang = getLang(Astro.url);
+const u = ui[lang];
+const sh = shop[lang];
+const services = getServices(lang);
+const T = {
+  en: {
+    title: 'Frequently Asked Questions',
+    description: 'Answers to common questions about UAE visas, Emirates ID, attestation and our typing center in Al Qasimia, Sharjah.',
+    h1: 'Frequently asked questions',
+    intro: 'Quick answers to the questions we hear most at the counter.',
+    general: 'General',
+    generalFaqs: [
+      { q: 'What are your opening hours?', a: 'Monday to Saturday 9 AM to 10 PM, and Sunday 2 PM to 10 PM.' },
+      { q: 'Where are you located?', a: `We are in ${sh.area}, ${sh.city}. Use the Get directions link on our contact page to open Google Maps.` },
+      { q: 'Can I send documents on WhatsApp instead of visiting?', a: 'Yes. Send clear photos or scans on WhatsApp. We check them and tell you what is missing before you visit.' },
+      { q: 'Do you handle transactions for Dubai and other emirates?', a: 'Yes. Most federal services, such as ICP, MOHRE and MOFA, can be processed from our Sharjah office for anywhere in the UAE.' },
+    ],
+    moreA: 'More answers every day in our ',
+    moreLink: 'FAQ of the day',
+    moreB: ' posts.',
+    ctaTitle: 'Didn’t find your answer?',
+    ctaText: 'Ask us on WhatsApp. We usually reply within minutes during opening hours.',
+  },
+  ar: {
+    title: 'الأسئلة الشائعة',
+    description: 'إجابات عن الأسئلة الشائعة حول تأشيرات الإمارات والهوية الإماراتية والتصديق ومركز الطباعة لدينا في القاسمية، الشارقة.',
+    h1: 'الأسئلة الشائعة',
+    intro: 'إجابات سريعة عن أكثر الأسئلة التي نسمعها من زبائننا.',
+    general: 'أسئلة عامة',
+    generalFaqs: [
+      { q: 'ما ساعات العمل لديكم؟', a: 'من الاثنين إلى السبت من 9 صباحًا حتى 10 مساءً، ويوم الأحد من 2 ظهرًا حتى 10 مساءً.' },
+      { q: 'أين يقع مكتبكم؟', a: `نحن في ${sh.area}، ${sh.city}. استخدم رابط «احصل على الاتجاهات» في صفحة اتصل بنا لفتح خرائط جوجل.` },
+      { q: 'هل يمكنني إرسال المستندات عبر واتساب بدل الزيارة؟', a: 'نعم. أرسل صورًا أو نسخًا ممسوحة واضحة عبر واتساب. نراجعها ونخبرك بما ينقص قبل زيارتك.' },
+      { q: 'هل تنجزون معاملات دبي والإمارات الأخرى؟', a: 'نعم. يمكن إنجاز معظم الخدمات الاتحادية، مثل الهيئة الاتحادية للهوية والجنسية ووزارة الموارد البشرية ووزارة الخارجية، من مكتبنا في الشارقة لأي مكان في الإمارات.' },
+    ],
+    moreA: 'إجابات جديدة كل يوم في منشورات ',
+    moreLink: 'سؤال اليوم',
+    moreB: '.',
+    ctaTitle: 'لم تجد إجابتك؟',
+    ctaText: 'اسألنا عبر واتساب. نرد عادةً خلال دقائق في ساعات العمل.',
+  },
+}[lang];
+const crumbs = [
+  { name: u.home, path: lp(lang, '/') },
+  { name: u.faq, path: lp(lang, '/faq/') },
+];
+const all = [...T.generalFaqs, ...services.flatMap((s) => s.faqs)];
+---
+
+<Base title={T.title} description={T.description} schema={[faqSchema(all), breadcrumbSchema(Astro.site!, crumbs)]}>
+  <PageHero title={T.h1} intro={T.intro} crumbs={crumbs} />
+  <section class="section">
+    <div class="container" style="max-width:860px">
+      <h2>{T.general}</h2>
+      {T.generalFaqs.map((f) => <details class="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      {
+        services.map((s) => (
+          <>
+            <h2 style="margin-top:2.5rem">
+              <a href={lp(lang, `/services/${s.slug}/`)} style="text-decoration:none;color:inherit">{s.name}</a>
+            </h2>
+            {s.faqs.map((f) => (
+              <details class="faq">
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </>
+        ))
+      }
+      <p style="margin-top:2rem">{T.moreA}<a href={lp(lang, '/updates/type/faq/')}>{T.moreLink}</a>{T.moreB}</p>
+    </div>
+  </section>
+  <CtaBand title={T.ctaTitle} text={T.ctaText} />
+</Base>

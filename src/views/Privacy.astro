@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import settings from '../data/settings.json';
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
+const T = {
+  en: {
+    title: 'Privacy Policy',
+    description: 'How OnTime Typing Services handles your personal information.',
+    h1: 'Privacy policy',
+    intro: 'This website does not ask you to create an account and does not store the forms you fill in. The enquiry form opens WhatsApp with your message, and nothing is saved on this site.',
+    sections: [
+      ['Documents you send us', 'Documents you share with us on WhatsApp, by email or at our office are used only to process the service you asked for and to submit it to the relevant government department. We do not sell or share them for marketing.'],
+      ['Analytics', 'We may use privacy-friendly analytics to count visits and see which pages are useful. This does not identify you personally.'],
+      ['Third-party services', 'Our pages include Google Maps and links to WhatsApp, Facebook and Instagram. Those services have their own privacy policies.'],
+    ],
+    contact: 'Contact',
+    contactA: 'Questions about your data? Email ',
+    contactB: ' or call ',
+  },
+  ar: {
+    title: 'سياسة الخصوصية',
+    description: 'كيف تتعامل أون تايم لخدمات الطباعة مع معلوماتك الشخصية.',
+    h1: 'سياسة الخصوصية',
+    intro: 'لا يطلب منك هذا الموقع إنشاء حساب ولا يحفظ النماذج التي تملؤها. نموذج الاستفسار يفتح واتساب برسالتك، ولا يُحفظ أي شيء على هذا الموقع.',
+    sections: [
+      ['المستندات التي ترسلها إلينا', 'تُستخدم المستندات التي تشاركها معنا عبر واتساب أو البريد الإلكتروني أو في مكتبنا فقط لإنجاز الخدمة التي طلبتها وتقديمها إلى الجهة الحكومية المختصة. لا نبيعها ولا نشاركها لأغراض تسويقية.'],
+      ['الإحصاءات', 'قد نستخدم أدوات إحصاء تحترم الخصوصية لعدّ الزيارات ومعرفة الصفحات المفيدة. ولا تحدد هذه الأدوات هويتك الشخصية.'],
+      ['خدمات الأطراف الأخرى', 'تتضمن صفحاتنا خرائط جوجل وروابط إلى واتساب وفيسبوك وإنستغرام. ولهذه الخدمات سياسات خصوصية خاصة بها.'],
+    ],
+    contact: 'التواصل',
+    contactA: 'لديك أسئلة عن بياناتك؟ راسلنا على ',
+    contactB: ' أو اتصل على ',
+  },
+}[lang];
+---
+
+<Base title={T.title} description={T.description}>
+  <PageHero title={T.h1} />
+  <section class="section">
+    <div class="container prose">
+      <p>{T.intro}</p>
+      {
+        T.sections.map(([h, p]) => (
+          <>
+            <h2>{h}</h2>
+            <p>{p}</p>
+          </>
+        ))
+      }
+      <h2>{T.contact}</h2>
+      <p>{T.contactA}<a href={`mailto:${settings.email}`} class="ltr">{settings.email}</a>{T.contactB}<span class="ltr">{settings.phone}</span>.</p>
+    </div>
+  </section>
+</Base>

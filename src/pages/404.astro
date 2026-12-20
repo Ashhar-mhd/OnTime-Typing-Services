@@ -3,11 +3,31 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 ---
 
-<Base title="Page not found" description="This page could not be found." noindex>
+<Base title="Page not found" description="This page could not be found." noindex altPath="/ar/">
   <PageHero title="Page not found" intro="The page you’re looking for has moved or no longer exists.">
     <div class="btn-row" style="margin-top:1.5rem">
       <a class="btn btn--primary" href="/">Go to home</a>
       <a class="btn btn--ghost" href="/services/">See services</a>
     </div>
+    <div dir="rtl" lang="ar" class="ar-404">
+      <h2>الصفحة غير موجودة</h2>
+      <p>الصفحة التي تبحث عنها نُقلت أو لم تعد موجودة.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/ar/">الصفحة الرئيسية</a>
+        <a class="btn btn--ghost" href="/ar/services/">الخدمات</a>
+      </div>
+    </div>
   </PageHero>
 </Base>
+
+<style>
+  .ar-404 {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-family: 'Cairo', var(--body);
+  }
+  .ar-404 h2 {
+    font-family: 'Cairo', var(--head);
+  }
+</style>

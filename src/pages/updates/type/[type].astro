@@ -1,33 +1,10 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
-import PostCard from '../../../components/PostCard.astro';
-import TypeTabs from '../../../components/TypeTabs.astro';
-import CtaBand from '../../../components/CtaBand.astro';
-import { getUpdates } from '../../../lib/posts';
+import View from '../../../views/UpdatesType.astro';
 import { postTypes, type PostType } from '../../../data/postTypes';
-import { breadcrumbSchema } from '../../../lib/schema';
 
 export function getStaticPaths() {
   return Object.keys(postTypes).map((type) => ({ params: { type } }));
 }
-const type = Astro.params.type as PostType;
-const t = postTypes[type];
-const posts = (await getUpdates()).filter((p) => p.data.type === type);
-const crumbs = [
-  { name: 'Home', path: '/' },
-  { name: 'Updates', path: '/updates/' },
-  { name: t.plural, path: `/updates/type/${type}/` },
-];
 ---
 
-<Base title={`${t.plural} | UAE Visa Updates`} description={`${t.blurb} From OnTime Typing Services, Sharjah.`} schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
-  <PageHero title={t.plural} intro={t.blurb} crumbs={crumbs} />
-  <section class="section">
-    <div class="container">
-      <TypeTabs active={type} />
-      {posts.length === 0 ? <p>No posts yet.</p> : <div class="grid grid--3">{posts.map((p) => <PostCard post={p} />)}</div>}
-    </div>
-  </section>
-  <CtaBand />
-</Base>
+<View type={Astro.params.type as PostType} />

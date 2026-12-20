@@ -50,5 +50,6 @@ const body = name === 'whatsapp' ? whatsapp : (paths[name] ?? paths.check);
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"
+  data-icon={name}
   set:html={body}
 />

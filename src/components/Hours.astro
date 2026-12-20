@@ -1,9 +1,11 @@
 ---
 import settings from '../data/settings.json';
-import { fmtTime } from '../lib/schema';
+import { getLang, ui, shortTime } from '../i18n';
 
+const lang = getLang(Astro.url);
+const u = ui[lang];
 // Short time: "9 AM" instead of "9:00 AM".
-const t = (x: string) => fmtTime(x).replace(':00', '');
+const t = (x: string) => shortTime(x, lang);
 
 // Group days in a row that share the same hours, e.g. "Monday to Saturday".
 type Row = { days: string[]; open: string; close: string };
@@ -13,7 +15,8 @@ for (const h of settings.hours) {
   if (last && last.open === h.open && last.close === h.close) last.days.push(h.day);
   else rows.push({ days: [h.day], open: h.open, close: h.close });
 }
-const label = (d: string[]) => (d.length === 1 ? d[0] : `${d[0]} to ${d.at(-1)}`);
+const day = (d: string) => u.days[d] ?? d;
+const label = (d: string[]) => (d.length === 1 ? day(d[0]) : `${day(d[0])} ${u.to} ${day(d.at(-1)!)}`);
 ---
 
 <table class="hours" data-hours>
@@ -23,7 +26,7 @@ const label = (d: string[]) => (d.length === 1 ? d[0] : `${d[0]} to ${d.at(-1)}`
         <tr data-days={r.days.join(',')}>
           <td>{label(r.days)}</td>
           <td class="time">
-            {t(r.open)} to {t(r.close)}
+            {t(r.open)} {u.to} {t(r.close)}
           </td>
         </tr>
       ))

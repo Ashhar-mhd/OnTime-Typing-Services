@@ -1,0 +1,13 @@
+---
+import View from '../../../views/Post.astro';
+import { getUpdates, postSlug, slugsIn } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getUpdates({ lang: 'ar' });
+  const twins = await slugsIn('en');
+  return posts.map((post) => ({ params: { id: postSlug(post) }, props: { post, posts, hasTwin: twins.has(postSlug(post)) } }));
+}
+const { post, posts, hasTwin } = Astro.props;
+---
+
+<View post={post} posts={posts} hasTwin={hasTwin} />

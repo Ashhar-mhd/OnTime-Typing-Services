@@ -1,16 +1,14 @@
 ---
 import Icon from './Icon.astro';
 import { telLink, waLink } from '../lib/schema';
+import { getLang, ui } from '../i18n';
 interface Props {
   title?: string;
   text?: string;
   message?: string;
 }
-const {
-  title = 'Send your documents on WhatsApp',
-  text = 'We check them for free and tell you exactly what is needed before you visit.',
-  message,
-} = Astro.props;
+const t = ui[getLang(Astro.url)];
+const { title = t.ctaTitle, text = t.ctaText, message = t.waHello } = Astro.props;
 ---
 
 <section class="section section--navy cta">
@@ -20,8 +18,8 @@ const {
       <p>{text}</p>
     </div>
     <div class="btn-row">
-      <a class="btn btn--wa" href={waLink(message)} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp us</a>
-      <a class="btn btn--ghost" href={telLink}><Icon name="phone" /> Call now</a>
+      <a class="btn btn--wa" href={waLink(message)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {t.whatsappUs}</a>
+      <a class="btn btn--ghost" href={telLink}><Icon name="phone" /> {t.callNow}</a>
     </div>
   </div>
 </section>

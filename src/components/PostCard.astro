@@ -1,16 +1,18 @@
 ---
-import { postTypes } from '../data/postTypes';
+import { getPostTypes, type PostType } from '../data/postTypes';
+import { getLang, lp, ui, fmtDate } from '../i18n';
 interface Props {
-  post: { id: string; data: { title: string; description: string; date: Date; type: keyof typeof postTypes; pinned?: boolean } };
+  post: { id: string; data: { title: string; description: string; date: Date; type: PostType; pinned?: boolean } };
 }
 const { post } = Astro.props;
-const t = postTypes[post.data.type];
-const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' });
+const lang = getLang(Astro.url);
+const t = getPostTypes(lang)[post.data.type];
+const slug = post.id.replace(/^ar\//, '');
 ---
 
-<a class="card post-card" href={`/updates/${post.id}/`}>
-  <span class={`chip chip--${post.data.type}`}>{post.data.pinned ? 'Pinned · ' : ''}{t.label}</span>
+<a class="card post-card" href={lp(lang, `/updates/${slug}/`)}>
+  <span class={`chip chip--${post.data.type}`}>{post.data.pinned ? `${ui[lang].pinned} · ` : ''}{t.label}</span>
   <h3>{post.data.title}</h3>
   <p>{post.data.description}</p>
-  <span class="post-meta"><time datetime={post.data.date.toISOString()}>{date}</time></span>
+  <span class="post-meta"><time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date, lang)}</time></span>
 </a>

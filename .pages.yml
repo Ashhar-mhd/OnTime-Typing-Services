@@ -81,6 +81,83 @@ content:
         label: Post
         type: rich-text
 
+  - name: updates-ar
+    label: Daily updates (Arabic)
+    icon: News01
+    type: collection
+    # Same file name as the English post, so the two versions link to each other.
+    path: src/content/updates/ar
+    filename: '{year}-{month}-{day}-{primary}.md'
+    create:
+      label: New Arabic update
+    view:
+      fields: [title, type, date, draft]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: For an FAQ, write the question here.
+      - name: description
+        label: Short summary
+        type: text
+        required: true
+        description: One or two sentences (max 170 characters). Shows on Google and on the post card.
+        options:
+          maxlength: 170
+      - name: type
+        label: Post type
+        type: select
+        required: true
+        default: daily-brief
+        options:
+          values:
+            - { value: daily-brief, label: Daily Brief }
+            - { value: faq, label: FAQ of the day }
+            - { value: service-guide, label: Service guide }
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: service
+        label: Related service (optional)
+        type: select
+        options:
+          values:
+              - { value: family-visa, label: Family visa }
+              - { value: tourist-visa, label: Tourist visa }
+              - { value: employment-visa, label: Employment visa }
+              - { value: golden-visa, label: Golden visa }
+              - { value: freelancer-visa, label: Freelancer visa }
+              - { value: maid-visa, label: Maid visa }
+              - { value: investor-visa, label: Investor visa }
+              - { value: emirates-id, label: Emirates ID typing }
+              - { value: medical-typing, label: Medical typing }
+              - { value: attestation, label: Attestation }
+              - { value: translation, label: Translation }
+              - { value: insurance, label: Insurance }
+              - { value: pro-services, label: PRO services }
+              - { value: company-setup, label: Company setup }
+              - { value: travel-and-tourism, label: Travel and tourism }
+      - name: image
+        label: Photo (optional)
+        type: image
+      - name: pinned
+        label: Pin to top
+        type: boolean
+        default: false
+      - name: draft
+        label: Draft (untick to publish)
+        type: boolean
+        default: true
+      - name: body
+        label: Post
+        type: rich-text
+
   - name: settings
     label: Shop details and hours
     icon: Settings01

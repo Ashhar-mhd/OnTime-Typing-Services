@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Hours from '../components/Hours.astro';
+import settings from '../data/settings.json';
+import { getServices } from '../data/services';
+import { breadcrumbSchema, telLink, waLink } from '../lib/schema';
+import { getLang, lp, ui, shop } from '../i18n';
+
+const lang = getLang(Astro.url);
+const u = ui[lang];
+const sh = shop[lang];
+const services = getServices(lang);
+const crumbs = [
+  { name: u.home, path: lp(lang, '/') },
+  { name: u.contact, path: lp(lang, '/contact/') },
+];
+const T = {
+  en: {
+    title: 'Contact Us',
+    description: `Call ${settings.phone}, WhatsApp or visit OnTime Typing Services in ${sh.area}, ${sh.city}. Open 7 days until 10 PM.`,
+    h1: 'Contact us',
+    intro: 'WhatsApp is the fastest way to reach us. Send your documents and we’ll reply with what you need.',
+    wa: 'WhatsApp',
+    call: 'Call',
+    email: 'Email',
+    enquiry: 'Send an enquiry',
+    note: 'This opens WhatsApp with your message ready to send. Nothing is stored on this website.',
+    name: 'Your name',
+    service: 'Service',
+    other: 'Something else',
+    message: 'Message',
+    placeholder: 'Tell us what you need',
+    submit: 'Send on WhatsApp',
+    // Text of the WhatsApp message. {name}, {service} and {message} are filled in from the form.
+    template: 'Hello OnTime, my name is {name}.\nService: {service}\n{message}',
+  },
+  ar: {
+    title: 'اتصل بنا',
+    description: `اتصل على ${settings.phone} أو راسلنا واتساب أو زر أون تايم لخدمات الطباعة في ${sh.area}، ${sh.city}. مفتوح 7 أيام حتى 10 مساءً.`,
+    h1: 'اتصل بنا',
+    intro: 'واتساب هو أسرع طريقة للتواصل معنا. أرسل مستنداتك وسنرد عليك بما تحتاجه.',
+    wa: 'واتساب',
+    call: 'اتصال',
+    email: 'البريد الإلكتروني',
+    enquiry: 'أرسل استفسارًا',
+    note: 'يفتح هذا واتساب ورسالتك جاهزة للإرسال. لا يُحفظ أي شيء على هذا الموقع.',
+    name: 'اسمك',
+    service: 'الخدمة',
+    other: 'خدمة أخرى',
+    message: 'الرسالة',
+    placeholder: 'أخبرنا بما تحتاجه',
+    submit: 'أرسل عبر واتساب',
+    template: 'مرحبًا أون تايم، اسمي {name}.\nالخدمة: {service}\n{message}',
+  },
+}[lang];
+---
+
+<Base title={T.title} description={T.description} schema={[breadcrumbSchema(Astro.site!, crumbs)]}>
+  <PageHero title={T.h1} intro={T.intro} crumbs={crumbs} />
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <div class="grid grid--3 quick">
+          <a class="card" href={waLink(u.waHello)} target="_blank" rel="noopener"><span class="icon-badge"><Icon name="whatsapp" /></span><h3>{T.wa}</h3><p class="ltr">{settings.phone}</p></a>
+          <a class="card" href={telLink}><span class="icon-badge"><Icon name="phone" /></span><h3>{T.call}</h3><p class="ltr">{settings.phone}</p></a>
+          <a class="card" href={`mailto:${settings.email}`}><span class="icon-badge"><Icon name="mail" /></span><h3>{T.email}</h3><p class="ltr">{settings.email}</p></a>
+        </div>
+
+        <h2 style="margin-top:2.5rem">{T.enquiry}</h2>
+        <p class="post-meta">{T.note}</p>
+        <form id="enquiry" class="form">
+          <label>{T.name} <input name="name" required autocomplete="name" /></label>
+          <label
+            >{T.service}
+            <select name="service">
+              {services.map((s) => <option>{s.name}</option>)}
+              <option>{T.other}</option>
+            </select>
+          </label>
+          <label>{T.message} <textarea name="message" rows="4" placeholder={T.placeholder}></textarea></label>
+          <button class="btn btn--wa" type="submit"><Icon name="whatsapp" /> {T.submit}</button>
+        </form>
+      </div>
+      <aside>
+        <div class="box">
+          <h3><Icon name="pin" size={20} /> {sh.address}</h3>
+          <iframe title={u.mapTitle} src={settings.mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a href={settings.mapsLink} target="_blank" rel="noopener">{u.getDirections} {u.arrow}</a>
+          <h3 style="margin-top:1.5rem"><Icon name="clock" size={20} /> {u.openingHours}</h3>
+          <Hours />
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ wa: settings.whatsapp, template: T.template }}>
+  document.getElementById('enquiry')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const text = template
+      .replace('{name}', f.get('name') || '')
+      .replace('{service}', f.get('service') || '')
+      .replace('{message}', f.get('message') || '')
+      .trim();
+    window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  .quick .card {
+    align-items: flex-start;
+  }
+  .form {
+    display: grid;
+    gap: 1rem;
+    max-width: 560px;
+  }
+  .form label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .form input,
+  .form select,
+  .form textarea {
+    font: inherit;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--white);
+  }
+  .form button {
+    width: fit-content;
+  }
+  iframe {
+    width: 100%;
+    height: 260px;
+    border: 0;
+    border-radius: 10px;
+    margin: 0.5rem 0;
+  }
+  h3 {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+</style>

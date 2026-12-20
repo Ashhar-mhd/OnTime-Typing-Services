@@ -1,15 +1,18 @@
 ---
 import Icon from './Icon.astro';
 import type { Service } from '../data/services';
+import { getLang, lp, ui } from '../i18n';
 interface Props {
   service: Service;
 }
 const { service } = Astro.props;
+const lang = getLang(Astro.url);
+const t = ui[lang];
 ---
 
-<a class="card" href={`/services/${service.slug}/`}>
+<a class="card" href={lp(lang, `/services/${service.slug}/`)}>
   <span class="icon-badge"><Icon name={service.icon} /></span>
   <h3>{service.name}</h3>
   <p>{service.short}</p>
-  <span class="more">Learn more →</span>
+  <span class="more">{t.learnMore} {t.arrow}</span>
 </a>

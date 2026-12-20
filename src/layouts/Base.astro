@@ -6,12 +6,17 @@ import '@fontsource/exo-2/700.css';
 import '@fontsource/exo-2/800.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
+import '@fontsource/cairo/400.css';
+import '@fontsource/cairo/600.css';
+import '@fontsource/cairo/700.css';
+import '@fontsource/cairo/800.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
 import settings from '../data/settings.json';
 import { localBusinessSchema } from '../lib/schema';
+import { getLang, swapPath, dirOf, shop, ui, lp } from '../i18n';
 
 interface Props {
   title: string;
@@ -20,16 +25,24 @@ interface Props {
   type?: 'website' | 'article';
   schema?: object[];
   noindex?: boolean;
+  /** Path of this page in the other language, if it differs from the usual /ar/ swap. */
+  altPath?: string;
 }
-const { title, description, image = '/brand/og-default.png', type = 'website', schema = [], noindex = false } = Astro.props;
-const fullTitle = title.includes(settings.shortName) || title.includes('On Time') ? title : `${title} | ${settings.name}`;
+const { title, description, image = '/brand/og-default.png', type = 'website', schema = [], noindex = false, altPath } = Astro.props;
+const lang = getLang(Astro.url);
+const other = lang === 'ar' ? 'en' : 'ar';
+const s = shop[lang];
+const t = ui[lang];
+const fullTitle = title.includes(settings.shortName) || title.includes('On Time') || title.includes(s.name) ? title : `${title} | ${s.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const otherPath = altPath ?? swapPath(Astro.url.pathname, other);
+const hrefs = { [lang]: Astro.url.pathname, [other]: otherPath } as Record<'en' | 'ar', string>;
 const ogImage = new URL(image, Astro.site);
-const jsonLd = [localBusinessSchema(Astro.site!), ...schema];
+const jsonLd = [localBusinessSchema(Astro.site!, lang), ...schema];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} dir={dirOf(lang)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,22 +55,26 @@ const jsonLd = [localBusinessSchema(Astro.site!), ...schema];
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#131A2C" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title="OnTime updates" href="/updates/rss.xml" />
+    <link rel="alternate" hreflang="en" href={new URL(hrefs.en, Astro.site)} />
+    <link rel="alternate" hreflang="ar" href={new URL(hrefs.ar, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(hrefs.en, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title={t.feedTitle} href={lp(lang, '/updates/rss.xml')} />
 
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content={settings.name} />
+    <meta property="og:site_name" content={s.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:locale" content="en_AE" />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_AE' : 'en_AE'} />
+    <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_AE' : 'ar_AE'} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd.length === 1 ? jsonLd[0] : jsonLd)} />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <Header />
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header otherPath={otherPath} />
     <main id="main">
       <slot />
     </main>

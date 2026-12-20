@@ -1,4 +1,5 @@
 import settings from '../data/settings.json';
+import { shop, lp, type Lang } from '../i18n';
 
 const dayCode: Record<string, string> = {
   Monday: 'Mo', Tuesday: 'Tu', Wednesday: 'We', Thursday: 'Th', Friday: 'Fr', Saturday: 'Sa', Sunday: 'Su',
@@ -16,23 +17,24 @@ export const fmtTime = (t: string) => {
   return `${h12}:${String(m).padStart(2, '0')} ${ampm}`;
 };
 
-export function localBusinessSchema(site: URL) {
+export function localBusinessSchema(site: URL, lang: Lang = 'en') {
+  const s = shop[lang];
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': new URL('/#business', site).href,
-    name: settings.name,
-    alternateName: ['OnTime Typing Services', 'On Time Typing Center'],
-    slogan: settings.slogan,
-    url: site.href,
+    name: s.name,
+    alternateName: ['OnTime Typing Services', 'On Time Typing Center', shop.ar.name],
+    slogan: s.slogan,
+    url: new URL(lp(lang, '/'), site).href,
     logo: new URL('/brand/ontime-logo-color.svg', site).href,
     image: new URL('/brand/og-default.png', site).href,
     telephone: settings.phone,
     email: settings.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: settings.area,
-      addressLocality: settings.city,
+      streetAddress: s.area,
+      addressLocality: s.city,
       addressRegion: 'Sharjah',
       addressCountry: 'AE',
     },
