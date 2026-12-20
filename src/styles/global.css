@@ -79,7 +79,7 @@ p {
   background: var(--mist);
 }
 .section--navy {
-  background: var(--navy);
+  background: linear-gradient(135deg, var(--teal) 0%, var(--deep-teal) 100%);
   color: #dce7ea;
 }
 .section--navy h2,
@@ -98,7 +98,7 @@ p {
   display: block;
 }
 .section--navy .eyebrow {
-  color: var(--cyan);
+  color: #bfeef7;
 }
 .lead {
   font-size: 1.125rem;
