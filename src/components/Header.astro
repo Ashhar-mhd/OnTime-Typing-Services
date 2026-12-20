@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { waLink } from '../lib/schema';
+import { telLink, waLink } from '../lib/schema';
 
 const nav = [
   { href: '/services/', label: 'Services' },
@@ -17,6 +17,10 @@ const path = Astro.url.pathname;
     <a href="/" class="logo" aria-label="On Time Typing Services, home">
       <img src="/brand/ontime-logo-color.svg" alt="On Time Typing Services" width="160" height="55" />
     </a>
+    <div class="head-actions">
+      <a href={telLink} class="hb hb--call" aria-label="Call us"><Icon name="phone" size={18} /></a>
+      <a href={waLink()} class="hb hb--wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Icon name="whatsapp" size={20} /></a>
+    </div>
     <nav id="site-nav" class="nav" aria-label="Main">
       <ul>
         {
@@ -107,13 +111,34 @@ const path = Astro.url.pathname;
   .site-header.hidden {
     transform: translateY(-100%);
   }
+  .head-actions {
+    display: none;
+  }
+  .hb {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  .hb--call {
+    background: var(--deep-teal);
+  }
+  .hb--wa {
+    background: var(--wa);
+  }
   @media (max-width: 900px) {
     .bar {
       height: auto;
-      flex-direction: column;
-      align-items: center;
+      flex-wrap: wrap;
       gap: 0.4rem;
       padding: 0.6rem 0 0.5rem;
+    }
+    .head-actions {
+      display: flex;
+      gap: 0.6rem;
     }
     .logo img {
       height: 40px;
