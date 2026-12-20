@@ -464,11 +464,6 @@ details.faq p {
   outline-offset: 2px;
 }
 
-@media (max-width: 760px) {
-  body {
-    padding-bottom: 68px;
-  }
-}
 .box .hours tr.today td {
   color: var(--teal);
 }

@@ -3,63 +3,47 @@ import Icon from './Icon.astro';
 import { telLink, waLink } from '../lib/schema';
 ---
 
-<div class="mobile-bar" role="navigation" aria-label="Quick contact">
-  <a href={telLink} class="call"><Icon name="phone" size={20} /> Call</a>
-  <a href={waLink()} class="wa" target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp</a>
-</div>
-<a href={waLink()} class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<a href={telLink} class="bubble bubble--call" aria-label="Call us">
+  <Icon name="phone" size={24} />
+</a>
+<a href={waLink()} class="bubble bubble--wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <Icon name="whatsapp" size={30} />
 </a>
 
 <style>
-  .mobile-bar {
-    display: none;
-  }
-  .wa-float {
+  .bubble {
     position: fixed;
-    right: 22px;
     bottom: 22px;
     width: 58px;
     height: 58px;
     border-radius: 50%;
-    background: var(--wa);
     color: #fff;
     display: grid;
     place-items: center;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     z-index: 60;
   }
+  .bubble--wa {
+    right: 22px;
+    background: var(--wa);
+  }
+  .bubble--call {
+    left: 22px;
+    background: var(--deep-teal);
+    display: none;
+  }
   @media (max-width: 760px) {
-    .wa-float {
-      display: none;
+    .bubble {
+      width: 52px;
+      height: 52px;
+      bottom: 16px;
     }
-    .mobile-bar {
+    .bubble--wa {
+      right: 16px;
+    }
+    .bubble--call {
+      left: 16px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 60;
-      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.12);
-    }
-    .mobile-bar a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      height: 60px;
-      color: #fff;
-      text-decoration: none;
-      font-family: var(--head);
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-    .call {
-      background: var(--deep-teal);
-    }
-    .wa {
-      background: var(--wa);
     }
   }
 </style>
