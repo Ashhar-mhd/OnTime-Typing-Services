@@ -152,8 +152,9 @@ const reasons = [
 
 <style>
   .hero {
-    background: var(--navy) url('/brand/ontime-pattern-speed-dots-navy-tile.svg');
-    color: #dce7ea;
+    background: linear-gradient(180deg, #ffffff 0%, var(--mist) 100%);
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
     padding: clamp(3rem, 8vw, 6rem) 0;
     position: relative;
     overflow: hidden;
@@ -161,11 +162,22 @@ const reasons = [
   .hero::after {
     content: '';
     position: absolute;
-    inset: auto -10% -60% auto;
-    width: 60vw;
-    height: 60vw;
-    background: radial-gradient(closest-side, rgba(0, 128, 158, 0.45), transparent);
+    top: -20%;
+    right: -8%;
+    width: 560px;
+    height: 560px;
+    background: url('/brand/ontime-icon-color.svg') center / contain no-repeat;
+    opacity: 0.06;
     pointer-events: none;
+  }
+  @media (max-width: 760px) {
+    .hero::after {
+      width: 300px;
+      height: 300px;
+      top: -60px;
+      right: -120px;
+      opacity: 0.05;
+    }
   }
   .hero-inner {
     display: grid;
@@ -180,30 +192,28 @@ const reasons = [
     }
   }
   .hero h1 {
-    color: var(--white);
-  }
-  .hero .eyebrow {
-    color: var(--cyan);
+    color: var(--navy);
   }
   .hl {
-    color: var(--cyan);
+    color: var(--teal);
   }
   .slogan {
     font-family: var(--head);
     font-style: italic;
     font-weight: 500;
     font-size: 1.3rem;
-    color: var(--white);
+    color: var(--tagline);
     margin-bottom: 0.75rem;
   }
   .hero .lead {
-    color: #b9cbd0;
+    color: var(--muted);
     margin-bottom: 1.75rem;
   }
   .notice {
     margin-top: 1.5rem;
-    background: rgba(43, 192, 222, 0.12);
-    border: 1px solid rgba(43, 192, 222, 0.4);
+    background: #e0f4f8;
+    border: 1px solid #b5e3ee;
+    color: var(--deep-teal);
     padding: 0.75rem 1rem;
     border-radius: 10px;
   }

@@ -79,7 +79,7 @@ p {
   background: var(--mist);
 }
 .section--navy {
-  background: var(--navy) url('/brand/ontime-pattern-speed-dots-navy-tile.svg');
+  background: var(--navy);
   color: #dce7ea;
 }
 .section--navy h2,
@@ -154,9 +154,7 @@ p {
   color: var(--deep-teal);
   background: transparent;
 }
-.section--navy .btn--ghost,
-.page-hero .btn--ghost,
-.hero .btn--ghost {
+.section--navy .btn--ghost {
   color: var(--white);
 }
 .btn-row {
@@ -370,16 +368,17 @@ details.faq p {
 
 /* Page hero (inner pages) */
 .page-hero {
-  background: var(--navy) url('/brand/ontime-pattern-speed-dots-navy-tile.svg');
-  color: #dce7ea;
+  background: linear-gradient(180deg, #ffffff 0%, var(--mist) 100%);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
   padding: clamp(2.5rem, 6vw, 4rem) 0;
 }
 .page-hero h1 {
-  color: var(--white);
+  color: var(--navy);
   margin-bottom: 0.4rem;
 }
 .page-hero p {
-  color: #b9cbd0;
+  color: var(--muted);
   max-width: 62ch;
   font-size: 1.1rem;
   margin: 0;
@@ -387,10 +386,10 @@ details.faq p {
 .breadcrumbs {
   font-size: 0.85rem;
   margin-bottom: 0.8rem;
-  color: #9fb4ba;
+  color: var(--muted);
 }
 .breadcrumbs a {
-  color: var(--cyan);
+  color: var(--teal);
   text-decoration: none;
 }
 
