@@ -79,7 +79,7 @@ p {
   background: var(--mist);
 }
 .section--navy {
-  background: linear-gradient(180deg, #00809e 0%, var(--deep-teal) 55%, #0c3640 100%);
+  background: linear-gradient(180deg, #00809e 0%, var(--deep-teal) 60%, #10354a 100%);
   color: #dce7ea;
 }
 .section--navy h2,
