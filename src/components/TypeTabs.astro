@@ -1,0 +1,43 @@
+---
+import { postTypes } from '../data/postTypes';
+interface Props {
+  active?: string;
+}
+const { active = 'all' } = Astro.props;
+const tabs = [{ key: 'all', label: 'All', href: '/updates/' }].concat(
+  Object.entries(postTypes).map(([k, v]) => ({ key: k, label: v.plural, href: `/updates/type/${k}/` })),
+);
+---
+
+<nav class="tabs" aria-label="Filter updates">
+  {
+    tabs.map((t) => (
+      <a href={t.href} aria-current={t.key === active ? 'page' : undefined}>
+        {t.label}
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .tabs a {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .tabs a[aria-current='page'] {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+</style>

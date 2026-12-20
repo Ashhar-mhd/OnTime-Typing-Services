@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import { telLink, waLink } from '../lib/schema';
+interface Props {
+  title?: string;
+  text?: string;
+  message?: string;
+}
+const {
+  title = 'Send your documents on WhatsApp',
+  text = 'We check them for free and tell you exactly what is needed before you visit.',
+  message,
+} = Astro.props;
+---
+
+<section class="section section--navy cta">
+  <div class="container inner">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--wa" href={waLink(message)} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp us</a>
+      <a class="btn btn--ghost" href={telLink}><Icon name="phone" /> Call now</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .inner p {
+    margin: 0;
+    color: #b9cbd0;
+    max-width: 52ch;
+  }
+</style>

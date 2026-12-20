@@ -1,0 +1,16 @@
+---
+import { postTypes } from '../data/postTypes';
+interface Props {
+  post: { id: string; data: { title: string; description: string; date: Date; type: keyof typeof postTypes; pinned?: boolean } };
+}
+const { post } = Astro.props;
+const t = postTypes[post.data.type];
+const date = post.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' });
+---
+
+<a class="card post-card" href={`/updates/${post.id}/`}>
+  <span class={`chip chip--${post.data.type}`}>{post.data.pinned ? 'Pinned · ' : ''}{t.label}</span>
+  <h3>{post.data.title}</h3>
+  <p>{post.data.description}</p>
+  <span class="post-meta"><time datetime={post.data.date.toISOString()}>{date}</time></span>
+</a>

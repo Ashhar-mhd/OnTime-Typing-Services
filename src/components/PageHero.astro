@@ -1,0 +1,28 @@
+---
+interface Props {
+  title: string;
+  intro?: string;
+  crumbs?: { name: string; path: string }[];
+}
+const { title, intro, crumbs = [] } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container">
+    {
+      crumbs.length > 0 && (
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          {crumbs.map((c, i) => (
+            <>
+              {i > 0 && ' / '}
+              {i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span>{c.name}</span>}
+            </>
+          ))}
+        </nav>
+      )
+    }
+    <h1>{title}</h1>
+    {intro && <p>{intro}</p>}
+    <slot />
+  </div>
+</section>

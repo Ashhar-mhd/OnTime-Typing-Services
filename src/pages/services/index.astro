@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, groups } from '../../data/services';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services/' },
+];
+const grouped = (Object.keys(groups) as (keyof typeof groups)[]).map((g) => ({
+  key: g,
+  label: groups[g],
+  items: services.filter((s) => s.group === g),
+}));
+---
+
+<Base
+  title="Typing, Visa & PRO Services in Sharjah"
+  description="All OnTime services: family, tourist, employment, golden, freelancer, maid and investor visas, Emirates ID, medical, attestation, translation, insurance, PRO and company setup in Sharjah."
+  schema={[breadcrumbSchema(Astro.site!, crumbs)]}
+>
+  <PageHero
+    title="Our services"
+    intro="Every government transaction in one place. Pick a service to see who it is for, the documents you need and how long it takes."
+    crumbs={crumbs}
+  />
+  {
+    grouped.map((g, i) => (
+      <section class={`section ${i % 2 ? 'section--mist' : ''}`} id={g.key}>
+        <div class="container">
+          <h2>{g.label}</h2>
+          <div class="grid grid--3">
+            {g.items.map((s) => (
+              <ServiceCard service={s} />
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+  <CtaBand title="Not sure which service you need?" text="Tell us what you want to do on WhatsApp and we will point you to the right service and documents." />
+</Base>

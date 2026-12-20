@@ -1,0 +1,25 @@
+---
+import settings from '../data/settings.json';
+import { fmtTime } from '../lib/schema';
+---
+
+<table class="hours" data-hours>
+  <tbody>
+    {
+      settings.hours.map((h) => (
+        <tr data-day={h.day}>
+          <td>{h.day}</td>
+          <td>
+            {fmtTime(h.open)} to {fmtTime(h.close)}
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<script>
+  // Highlight today (UAE time).
+  const day = new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Dubai' });
+  document.querySelectorAll(`[data-hours] tr[data-day="${day}"]`).forEach((r) => r.classList.add('today'));
+</script>
