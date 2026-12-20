@@ -1,0 +1,277 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import PostCard from '../components/PostCard.astro';
+import Hours from '../components/Hours.astro';
+import CtaBand from '../components/CtaBand.astro';
+import settings from '../data/settings.json';
+import { services } from '../data/services';
+import { postTypes } from '../data/postTypes';
+import { getUpdates } from '../lib/posts';
+import { telLink, waLink } from '../lib/schema';
+
+const featured = ['golden-visa', 'family-visa', 'tourist-visa', 'employment-visa', 'emirates-id', 'attestation'].map(
+  (s) => services.find((x) => x.slug === s)!,
+);
+const latest = (await getUpdates({ pinnedFirst: true })).slice(0, 3);
+const agencies = ['ICP', 'GDRFA', 'MOHRE / Tasheel', 'AMER', 'MOFA', 'Ministry of Justice', 'Sharjah Police', 'Sharjah Municipality', 'Emirates Health Services'];
+const reasons = [
+  { icon: 'speed', title: 'Fast service', text: 'Most applications are typed and submitted the same day you bring the documents.' },
+  { icon: 'whatsapp', title: 'Updates on WhatsApp', text: 'Send documents and get status updates without coming back to the counter.' },
+  { icon: 'check', title: 'Checked before submission', text: 'We check every file first, so you avoid rejections, fines and repeat visits.' },
+  { icon: 'clock', title: 'Open late, 7 days', text: 'Open until 10 PM every day, including Sunday afternoons.' },
+];
+---
+
+<Base
+  title="On Time Typing Services | Visa & Typing Center in Al Qasimia, Sharjah"
+  description="Visa, Emirates ID, medical typing, attestation, PRO and company setup services in Al Qasimia, Sharjah. Fast, checked and tracked on WhatsApp. Open 7 days until 10 PM."
+>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">Typing center in {settings.area}, {settings.city}</span>
+        <h1>Visa and government services, <span class="hl">done on time.</span></h1>
+        <p class="slogan">{settings.slogan}</p>
+        <p class="lead">
+          Family, tourist, employment and Golden visas, Emirates ID, medical, attestation, translation, PRO and company setup.
+          One counter, every government service.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--wa" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp us</a>
+          <a class="btn btn--ghost" href={telLink}><Icon name="phone" /> {settings.phone}</a>
+        </div>
+        {settings.notice && <p class="notice"><strong>Notice:</strong> {settings.notice}</p>}
+      </div>
+      <div class="hero-card">
+        <img src="/brand/ontime-icon-white.svg" alt="" width="120" height="120" class="hero-icon" />
+        <ul>
+          <li><Icon name="check" size={18} /> Same-day typing and submission</li>
+          <li><Icon name="check" size={18} /> Free document check on WhatsApp</li>
+          <li><Icon name="check" size={18} /> Open 7 days until 10 PM</li>
+          <li><Icon name="check" size={18} /> All UAE government departments</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">Our services</span>
+          <h2>What can we help you with?</h2>
+        </div>
+        <a class="btn btn--ghost" href="/services/">All {services.length} services <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid--3">
+        {featured.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why OnTime</span>
+        <h2>Your time matters. So we don’t waste it.</h2>
+      </div>
+      <div class="grid grid--4">
+        {
+          reasons.map((r) => (
+            <div class="card">
+              <span class="icon-badge">
+                <Icon name={r.icon} />
+              </span>
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">Daily updates</span>
+          <h2>Latest from OnTime</h2>
+          <p class="lead">
+            {Object.values(postTypes).map((t) => t.label).join(', ')}: new posts every day on visas, IDs and UAE rules.
+          </p>
+        </div>
+        <a class="btn btn--ghost" href="/updates/">All updates <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid--3">
+        {latest.map((p) => <PostCard post={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Government services</span>
+        <h2>We work with every UAE government department</h2>
+        <p class="lead">From residence and labour to courts and municipality, we type and follow up your transaction.</p>
+      </div>
+      <ul class="agencies">
+        {agencies.map((a) => <li>{a}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container visit">
+      <div>
+        <span class="eyebrow">Visit us</span>
+        <h2>Find us in {settings.area}</h2>
+        <p class="lead">{settings.address}</p>
+        <div class="box">
+          <h3><Icon name="clock" size={20} /> Opening hours</h3>
+          <Hours />
+        </div>
+        <div class="btn-row" style="margin-top:1.25rem">
+          <a class="btn btn--primary" href={settings.mapsLink} target="_blank" rel="noopener"><Icon name="pin" /> Get directions</a>
+        </div>
+      </div>
+      <iframe
+        class="map"
+        title="On Time Typing Services on Google Maps"
+        src={settings.mapEmbed}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero {
+    background: var(--navy) url('/brand/ontime-pattern-speed-dots-navy-tile.svg');
+    color: #dce7ea;
+    padding: clamp(3rem, 8vw, 6rem) 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: auto -10% -60% auto;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(closest-side, rgba(0, 128, 158, 0.45), transparent);
+    pointer-events: none;
+  }
+  .hero-inner {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  @media (min-width: 900px) {
+    .hero-inner {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+  .hero h1 {
+    color: var(--white);
+  }
+  .hero .eyebrow {
+    color: var(--cyan);
+  }
+  .hl {
+    color: var(--cyan);
+  }
+  .slogan {
+    font-family: var(--head);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+  .hero .lead {
+    color: #b9cbd0;
+    margin-bottom: 1.75rem;
+  }
+  .notice {
+    margin-top: 1.5rem;
+    background: rgba(43, 192, 222, 0.12);
+    border: 1px solid rgba(43, 192, 222, 0.4);
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+  }
+  .hero-card {
+    background: linear-gradient(180deg, #00809e 0%, #0e4f5c 55%, #0b1112 100%);
+    border-radius: 22px;
+    padding: 2rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+  .hero-icon {
+    width: 96px;
+    margin-bottom: 1.25rem;
+  }
+  .hero-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.8rem;
+    color: var(--white);
+    font-weight: 600;
+  }
+  .hero-card li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .hero-card :global(svg) {
+    color: var(--cyan);
+    flex: none;
+  }
+  .agencies {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .agencies li {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    font-family: var(--head);
+    font-weight: 600;
+    color: var(--deep-teal);
+  }
+  .visit {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 900px) {
+    .visit {
+      grid-template-columns: 1fr 1.2fr;
+      align-items: start;
+    }
+  }
+  .visit h3 {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .map {
+    width: 100%;
+    min-height: 420px;
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+</style>

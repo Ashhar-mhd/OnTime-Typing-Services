@@ -1,0 +1,129 @@
+---
+import Icon from './Icon.astro';
+import Hours from './Hours.astro';
+import settings from '../data/settings.json';
+import { services } from '../data/services';
+import { telLink, waLink } from '../lib/schema';
+const year = new Date().getFullYear();
+const popular = ['golden-visa', 'family-visa', 'tourist-visa', 'employment-visa', 'emirates-id', 'attestation'];
+---
+
+<footer class="site-footer">
+  <div class="container cols">
+    <div>
+      <img src="/brand/ontime-logo-white.svg" alt="On Time Typing Services" width="190" height="65" class="flogo" />
+      <p class="slogan">{settings.slogan}</p>
+      <p>Visa, Emirates ID, attestation, PRO and government typing services in {settings.area}, {settings.city}.</p>
+      <div class="social">
+        <a href={settings.facebook} target="_blank" rel="noopener">Facebook</a>
+        <a href={settings.instagram} target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div>
+      <h3>Popular services</h3>
+      <ul>
+        {
+          popular.map((slug) => {
+            const s = services.find((x) => x.slug === slug)!;
+            return (
+              <li>
+                <a href={`/services/${s.slug}/`}>{s.name}</a>
+              </li>
+            );
+          })
+        }
+        <li><a href="/services/">All services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul class="contact">
+        <li><Icon name="phone" size={18} /><a href={telLink}>{settings.phone}</a></li>
+        <li><Icon name="whatsapp" size={18} /><a href={waLink()} target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><Icon name="mail" size={18} /><a href={`mailto:${settings.email}`}>{settings.email}</a></li>
+        <li><Icon name="pin" size={18} /><a href={settings.mapsLink} target="_blank" rel="noopener">{settings.address}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Opening hours</h3>
+      <Hours />
+    </div>
+  </div>
+  <div class="container legal">
+    <span>© {year} {settings.name}. All rights reserved.</span>
+    <span><a href="/updates/">Updates</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--navy);
+    color: #b9cbd0;
+    padding: 4rem 0 1.5rem;
+    font-size: 0.95rem;
+  }
+  .cols {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .flogo {
+    height: 58px;
+    width: auto;
+    margin-bottom: 0.6rem;
+  }
+  .slogan {
+    font-family: var(--head);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--cyan);
+    font-size: 1.05rem;
+  }
+  h3 {
+    color: var(--white);
+    font-size: 1.05rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  a {
+    color: #dce7ea;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--cyan);
+  }
+  .contact li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .contact :global(svg) {
+    flex: none;
+    margin-top: 3px;
+    color: var(--cyan);
+  }
+  .social {
+    display: flex;
+    gap: 1rem;
+  }
+  .social a {
+    border: 1px solid #3a4560;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+  }
+  .legal {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #2a3348;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+</style>

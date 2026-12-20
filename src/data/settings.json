@@ -1,0 +1,28 @@
+{
+  "name": "On Time Typing Services",
+  "shortName": "OnTime",
+  "slogan": "Your Time Matters To Us",
+  "phone": "+971 56 506 7223",
+  "whatsapp": "971565067223",
+  "email": "info@ontime.bz",
+  "address": "Al Qasimia, Sharjah, United Arab Emirates",
+  "area": "Al Qasimia",
+  "city": "Sharjah",
+  "mapsLink": "https://www.google.com/maps/search/?api=1&query=On+Time+Typing+Center+Al+Qasimia+Sharjah",
+  "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14423.536496692266!2d55.3917989!3d25.341669099999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5b8028e4b37d%3A0x6b1a5df11ebb36c1!2sOn%20Time%20Typing%20Center!5e0!3m2!1sen!2sae!4v1696686447408!5m2!1sen!2sae",
+  "latitude": 25.3416691,
+  "longitude": 55.3917989,
+  "facebook": "https://www.facebook.com/profile.php?id=100085630853978",
+  "instagram": "https://www.instagram.com/ontime_typing_services",
+  "googleReviews": "",
+  "hours": [
+    { "day": "Monday", "open": "09:00", "close": "22:00" },
+    { "day": "Tuesday", "open": "09:00", "close": "22:00" },
+    { "day": "Wednesday", "open": "09:00", "close": "22:00" },
+    { "day": "Thursday", "open": "09:00", "close": "22:00" },
+    { "day": "Friday", "open": "09:00", "close": "22:00" },
+    { "day": "Saturday", "open": "09:00", "close": "22:00" },
+    { "day": "Sunday", "open": "14:00", "close": "22:00" }
+  ],
+  "notice": ""
+}

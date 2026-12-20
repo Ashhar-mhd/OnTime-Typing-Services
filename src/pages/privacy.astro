@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import settings from '../data/settings.json';
+---
+
+<Base title="Privacy Policy" description="How OnTime Typing Services handles your personal information.">
+  <PageHero title="Privacy policy" />
+  <section class="section">
+    <div class="container prose">
+      <p>This website does not ask you to create an account and does not store the forms you fill in. The enquiry form opens WhatsApp with your message, and nothing is saved on this site.</p>
+      <h2>Documents you send us</h2>
+      <p>Documents you share with us on WhatsApp, by email or at our office are used only to process the service you asked for and to submit it to the relevant government department. We do not sell or share them for marketing.</p>
+      <h2>Analytics</h2>
+      <p>We may use privacy-friendly analytics to count visits and see which pages are useful. This does not identify you personally.</p>
+      <h2>Third-party services</h2>
+      <p>Our pages include Google Maps and links to WhatsApp, Facebook and Instagram. Those services have their own privacy policies.</p>
+      <h2>Contact</h2>
+      <p>Questions about your data? Email <a href={`mailto:${settings.email}`}>{settings.email}</a> or call {settings.phone}.</p>
+    </div>
+  </section>
+</Base>
