@@ -79,7 +79,7 @@ p {
   background: var(--mist);
 }
 .section--navy {
-  background: linear-gradient(135deg, var(--teal) 0%, var(--deep-teal) 100%);
+  background: linear-gradient(180deg, #00809e 0%, #0a6f86 100%);
   color: #dce7ea;
 }
 .section--navy h2,
@@ -437,7 +437,7 @@ details.faq p {
 }
 .hours tr.today td {
   font-weight: 700;
-  color: var(--cyan);
+  color: #bfeef7;
 }
 
 .sr-only {
