@@ -17,10 +17,6 @@ const path = Astro.url.pathname;
     <a href="/" class="logo" aria-label="On Time Typing Services, home">
       <img src="/brand/ontime-logo-color.svg" alt="On Time Typing Services" width="160" height="55" />
     </a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-      <span class="i-open"><Icon name="menu" /></span>
-      <span class="i-close"><Icon name="close" /></span>
-    </button>
     <nav id="site-nav" class="nav" aria-label="Main">
       <ul>
         {
@@ -41,12 +37,19 @@ const path = Astro.url.pathname;
 </header>
 
 <script>
-  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
-  const header = document.querySelector('.site-header');
-  btn?.addEventListener('click', () => {
-    const open = header?.classList.toggle('open');
-    btn.setAttribute('aria-expanded', String(!!open));
-  });
+  // Hide the header when scrolling down, show it again when scrolling up.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  let lastY = window.scrollY;
+  window.addEventListener(
+    'scroll',
+    () => {
+      const y = window.scrollY;
+      if (y > lastY && y > 120) header?.classList.add('hidden');
+      else if (y < lastY) header?.classList.remove('hidden');
+      lastY = y;
+    },
+    { passive: true },
+  );
 </script>
 
 <style>
@@ -98,61 +101,44 @@ const path = Astro.url.pathname;
   .nav-cta {
     padding: 0.6rem 1.1rem;
   }
-  .menu-btn {
-    display: none;
-    background: none;
-    border: 0;
-    color: var(--navy);
-    padding: 0.4rem;
-    cursor: pointer;
+  .site-header {
+    transition: transform 0.25s ease;
   }
-  .menu-btn .i-close {
-    display: none;
+  .site-header.hidden {
+    transform: translateY(-100%);
   }
   @media (max-width: 900px) {
     .bar {
-      height: 66px;
+      height: auto;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 0 0.5rem;
     }
     .logo img {
-      height: 42px;
-    }
-    .menu-btn {
-      display: block;
+      height: 40px;
     }
     .nav {
-      display: none;
-      position: absolute;
-      top: 66px;
-      left: 0;
-      right: 0;
-      background: var(--white);
-      border-bottom: 1px solid var(--line);
-      flex-direction: column;
-      align-items: stretch;
-      padding: 1rem 1.25rem 1.5rem;
-      gap: 1rem;
-      box-shadow: var(--shadow);
+      width: 100%;
+      justify-content: center;
     }
     .nav ul {
-      flex-direction: column;
-      gap: 0;
+      gap: 1.15rem;
+      justify-content: center;
     }
-    .nav ul a {
-      display: block;
-      padding: 0.8rem 0 !important;
-      border-bottom: 1px solid var(--line) !important;
-    }
-    :global(.site-header.open) .nav {
-      display: flex;
-    }
-    :global(.site-header.open) .i-open {
-      display: none;
-    }
-    :global(.site-header.open) .i-close {
-      display: inline;
+    .nav a:not(.btn) {
+      font-size: 0.95rem;
     }
     .nav-cta {
-      justify-content: center;
+      display: none !important;
+    }
+  }
+  @media (max-width: 360px) {
+    .nav ul {
+      gap: 0.8rem;
+    }
+    .nav a:not(.btn) {
+      font-size: 0.88rem;
     }
   }
 </style>
